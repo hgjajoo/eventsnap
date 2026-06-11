@@ -100,25 +100,8 @@ export default function LandingPage() {
             <div className="min-h-screen">
                 {/* Hero */}
                 <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
-                    {/* BG wash */}
-                    <div className="absolute inset-0">
-                        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-sky-500/[0.12] rounded-full blur-[160px]" />
-                        <div className="absolute top-1/3 left-1/4 w-[600px] h-[600px] bg-sky-600/[0.1] rounded-full blur-[140px]" />
-                        <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-blue-700/[0.08] rounded-full blur-[140px]" />
-                    </div>
-
-                    {/* Grid */}
-                    <div
-                        className="absolute inset-0 opacity-[0.025]"
-                        style={{
-                            backgroundImage:
-                                "linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)",
-                            backgroundSize: "64px 64px",
-                        }}
-                    />
-
                     <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
-                        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.06] text-[13px] text-white/50 mb-8 animate-fade-in">
+                        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-8 animate-fade-in" style={{ background: "var(--badge-bg)", border: "1px solid var(--badge-border)", color: "var(--badge-text)", fontSize: 13 }}>
                             AI-Powered Photo Matching
                         </div>
 
@@ -128,7 +111,7 @@ export default function LandingPage() {
                             Instantly
                         </h1>
 
-                        <p className="text-[17px] sm:text-lg text-white/45 max-w-xl mx-auto mb-10 leading-relaxed animate-fade-in [animation-delay:0.15s]">
+                        <p className="text-[17px] sm:text-lg max-w-xl mx-auto mb-10 leading-relaxed animate-fade-in [animation-delay:0.15s]" style={{ color: "var(--foreground-sub)" }}>
                             Upload event photos, share a code, and let attendees find their
                             personalized shots using AI face recognition.
                         </p>
@@ -149,13 +132,13 @@ export default function LandingPage() {
                 </section>
 
                 {/* Features */}
-                <section className="py-20 px-6">
+                <section className="py-20 px-6" style={{ position: "relative", zIndex: 10 }}>
                     <div className="max-w-5xl mx-auto">
                         <div className="text-center mb-12">
                             <h2 className="text-3xl sm:text-4xl font-bold mb-3">
                                 Why Eventsnap?
                             </h2>
-                            <p className="text-white/40 text-[15px] max-w-md mx-auto">
+                            <p className="text-[15px] max-w-md mx-auto" style={{ color: "var(--foreground-sub)" }}>
                                 Everything you need to make event photo sharing effortless.
                             </p>
                         </div>
@@ -166,13 +149,13 @@ export default function LandingPage() {
                                     key={feature.title}
                                     className="group p-8 rounded-2xl glass-card card-hover"
                                 >
-                                    <div className="w-10 h-10 rounded-xl bg-white/[0.05] flex items-center justify-center mb-6 group-hover:bg-white/[0.08] transition-colors">
-                                        <feature.icon size={20} className="text-white/50" />
+                                    <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-6 transition-colors" style={{ background: "var(--badge-bg)" }}>
+                                        <feature.icon size={20} style={{ color: "var(--accent-light)" }} />
                                     </div>
-                                    <h3 className="text-[17px] font-semibold mb-2 text-white/90">
+                                    <h3 className="text-[17px] font-semibold mb-2">
                                         {feature.title}
                                     </h3>
-                                    <p className="text-[14px] text-white/40 leading-relaxed max-w-[320px]">
+                                    <p className="text-[14px] leading-relaxed max-w-[320px]" style={{ color: "var(--foreground-sub)" }}>
                                         {feature.description}
                                     </p>
                                 </div>
@@ -182,13 +165,13 @@ export default function LandingPage() {
                 </section>
 
                 {/* How It Works */}
-                <section className="py-24 px-6 relative overflow-hidden">
+                <section className="py-24 px-6 relative" style={{ zIndex: 10 }}>
                     <div className="max-w-5xl mx-auto">
                         <div className="text-center mb-16">
                             <h2 className="text-3xl sm:text-4xl font-bold mb-4 tracking-tight">
                                 How It Works
                             </h2>
-                            <p className="text-white/40 text-[15px] max-w-sm mx-auto leading-relaxed">
+                            <p className="text-[15px] max-w-sm mx-auto leading-relaxed" style={{ color: "var(--foreground-sub)" }}>
                                 Three simple steps to transform your event photo experience.
                             </p>
                         </div>
@@ -199,20 +182,19 @@ export default function LandingPage() {
                                     key={step.number}
                                     className="relative p-8 rounded-2xl glass-card card-hover group"
                                 >
-                                    <div className="text-5xl font-bold text-white/[0.08] group-hover:text-white/[0.15] transition-colors duration-500 mb-6 font-mono tracking-tighter">
+                                    <div className="text-5xl font-bold mb-6 font-mono tracking-tighter transition-colors duration-500" style={{ color: "var(--glass-border)" }}>
                                         {step.number}
                                     </div>
-                                    <h3 className="text-[17px] font-semibold mb-2.5 text-white/90">
+                                    <h3 className="text-[17px] font-semibold mb-2.5">
                                         {step.title}
                                     </h3>
-                                    <p className="text-[14px] text-white/40 leading-relaxed max-w-[240px] md:max-w-none">
+                                    <p className="text-[14px] leading-relaxed max-w-[240px] md:max-w-none" style={{ color: "var(--foreground-sub)" }}>
                                         {step.description}
                                     </p>
 
-                                    {/* Subtle connector for desktop */}
                                     {step.number !== "03" && (
                                         <div className="hidden md:block absolute -right-2.5 top-1/2 -translate-y-1/2 z-10">
-                                            <ArrowRight size={16} className="text-white/[0.05]" />
+                                            <ArrowRight size={16} style={{ color: "var(--glass-border)" }} />
                                         </div>
                                     )}
                                 </div>
@@ -222,16 +204,13 @@ export default function LandingPage() {
                 </section>
 
                 {/* CTA */}
-                <section className="py-20 px-6">
+                <section className="py-20 px-6" style={{ position: "relative", zIndex: 10 }}>
                     <div className="max-w-3xl mx-auto text-center">
-                        <div className="p-10 rounded-2xl glass-strong shadow-2xl relative overflow-hidden animate-slide-up">
-                            {/* Decorative glow inside CTA */}
-                            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-gradient-to-b from-sky-500/10 to-transparent pointer-events-none" />
-                            
-                            <h2 className="text-2xl sm:text-3xl font-bold mb-3 relative">
+                        <div className="p-10 rounded-2xl glass-card shadow-2xl relative overflow-hidden animate-slide-up">
+                            <h2 className="text-2xl sm:text-3xl font-bold mb-3">
                                 Ready to Transform Your Events?
                             </h2>
-                            <p className="text-white/40 text-[15px] mb-8 max-w-md mx-auto">
+                            <p className="text-[15px] mb-8 max-w-md mx-auto" style={{ color: "var(--foreground-sub)" }}>
                                 Join organizers who save hours on photo distribution with
                                 AI-powered face recognition.
                             </p>
@@ -245,30 +224,6 @@ export default function LandingPage() {
                         </div>
                     </div>
                 </section>
-
-                {/* Footer */}
-                <footer className="border-t border-white/[0.06] py-8 px-6">
-                    <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-                        <span className="text-[14px] font-semibold text-white/80">Eventsnap</span>
-                        <div className="flex items-center gap-6 text-[13px] text-white/35">
-                            <Link
-                                href="/about"
-                                className="hover:text-white/70 transition-colors cursor-pointer"
-                            >
-                                About
-                            </Link>
-                            <Link
-                                href="/contact"
-                                className="hover:text-white/70 transition-colors cursor-pointer"
-                            >
-                                Contact
-                            </Link>
-                        </div>
-                        <p className="text-[12px] text-white/25">
-                            © {new Date().getFullYear()} Eventsnap
-                        </p>
-                    </div>
-                </footer>
             </div>
         </>
     );

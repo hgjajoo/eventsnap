@@ -305,6 +305,7 @@ export default function AttendeeEventDetail() {
                                 src={photo.url}
                                 alt={photo.filename}
                                 fill
+                                unoptimized
                                 className={`object-cover transition-opacity duration-300 ${loadedImages.has(i) ? "opacity-100" : "opacity-0"}`}
                                 sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, 25vw"
                                 loading={i < 8 ? "eager" : "lazy"}
@@ -345,6 +346,7 @@ export default function AttendeeEventDetail() {
                             src={photos[lightboxIndex].url}
                             alt={photos[lightboxIndex].filename}
                             fill
+                            unoptimized
                             className="object-contain"
                             sizes="90vw"
                             priority

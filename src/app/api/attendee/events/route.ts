@@ -33,6 +33,7 @@ export async function GET() {
                     name,
                     code,
                     date,
+                    description,
                     status,
                     photo_count
                 )
@@ -48,6 +49,7 @@ export async function GET() {
             name: record.events.name,
             code: record.events.code,
             date: record.events.date,
+            description: record.events.description,
             status: record.events.status,
             photoCount: record.events.photo_count,
             matchCount: record.match_count || 0,

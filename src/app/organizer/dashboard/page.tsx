@@ -24,8 +24,11 @@ import {
     Home,
     Cpu,
     RefreshCw,
+    ChevronLeft,
+    ChevronRight,
 } from "lucide-react";
 import { useUpload } from "@/components/providers/UploadProvider";
+import ThemedDatePicker from "@/components/custom/ThemedDatePicker";
 
 interface AttendeeAccess {
     id: string;
@@ -111,7 +114,10 @@ export default function DashboardPage() {
     }, [isUploading]);
 
     const handleCreate = async () => {
-        if (!newEvent.name.trim()) return;
+        if (!newEvent.name.trim() || !newEvent.date.trim()) {
+            setError("Event name and date are required");
+            return;
+        }
         setCreating(true);
         setError("");
         try {
@@ -270,8 +276,8 @@ export default function DashboardPage() {
                     ].map((stat) => (
                         <div key={stat.label} className="glass rounded-xl p-4">
                             <div className="flex items-center justify-between mb-2">
-                                <stat.icon size={16} className="text-white/30" />
-                                <span className="text-xs text-white/30">{stat.label}</span>
+                                <stat.icon size={16} className="text-white/40" />
+                                <span className="text-xs text-white/40">{stat.label}</span>
                             </div>
                             <p className="text-2xl font-bold">{stat.value}</p>
                         </div>
@@ -349,15 +355,15 @@ export default function DashboardPage() {
                                             <p className="text-lg font-semibold">
                                                 {uploadingEventId === event.id && (phase === "uploading" || phase === "encoding") && imageCount > 0 ? imageCount : (event.photo_count || 0)}
                                             </p>
-                                            <p className="text-[11px] text-white/30">Photos</p>
+                                            <p className="text-[11px] text-white/40">Photos</p>
                                         </div>
                                         <div className="bg-white/[0.03] rounded-lg p-2.5 text-center">
                                             <p className="text-lg font-semibold">{event.attendeesAccessed?.length || 0}</p>
-                                            <p className="text-[11px] text-white/30">Attendees</p>
+                                            <p className="text-[11px] text-white/40">Attendees</p>
                                         </div>
                                         <div className="bg-white/[0.03] rounded-lg p-2.5 text-center">
                                             <p className="text-lg font-semibold">{event.download_count || 0}</p>
-                                            <p className="text-[11px] text-white/30">Downloads</p>
+                                            <p className="text-[11px] text-white/40">Downloads</p>
                                         </div>
                                     </div>
 
@@ -459,60 +465,90 @@ export default function DashboardPage() {
 
             {/* Create Event Modal */}
             {showModal && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
-                    <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={() => setShowModal(false)} />
-                    <div className="relative w-full max-w-md glass-strong rounded-2xl p-6 animate-slide-up">
-                        <div className="flex items-center justify-between mb-6">
-                            <h2 className="text-xl font-bold">Create Event</h2>
-                            <button onClick={() => setShowModal(false)} className="p-2 rounded-lg hover:bg-white/5 transition-colors">
-                                <X size={18} />
-                            </button>
-                        </div>
+                <div className="fixed inset-0 z-50 flex items-center justify-center px-6 animate-fade-in">
+                    {/* Backdrop */}
+                    <div className="absolute inset-0 bg-black/60 backdrop-blur-md" onClick={() => !creating && setShowModal(false)} />
+                    
+                    {/* Modal Content */}
+                    <div className="relative w-full max-w-lg bg-[#0a0a0b] rounded-[32px] p-8 border border-white/10 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.8)] animate-slide-up">
+                        {/* Subtle premium gradient overlay */}
+                        <div className="absolute inset-0 bg-gradient-to-b from-white/[0.02] to-transparent pointer-events-none" />
+                        
+                        {/* Decorative background glow */}
+                        <div className="absolute top-[-20%] right-[-20%] w-[60%] h-[60%] bg-sky-500/[0.05] blur-[80px] rounded-full pointer-events-none" />
 
-                        <div className="space-y-4">
-                            <div>
-                                <label className="text-sm text-white/50 mb-1.5 block">Event Name *</label>
-                                <input
-                                    type="text"
-                                    value={newEvent.name}
-                                    onChange={(e) => setNewEvent({ ...newEvent, name: e.target.value })}
-                                    placeholder="e.g. Tech Conference 2026"
-                                    className="input-field"
-                                />
+                        <div className="relative z-10 flex flex-col gap-6">
+                            <div className="flex items-center justify-between">
+                                <div className="space-y-1">
+                                    <h2 className="text-2xl font-black tracking-tight text-white">Create New Event</h2>
+                                    <p className="text-[13px] font-bold opacity-40 uppercase tracking-widest text-white">Start a new journey</p>
+                                </div>
+                                <button 
+                                    onClick={() => setShowModal(false)}
+                                    className="p-2 rounded-xl hover:bg-white/5 text-white/30 hover:text-white/60 transition-colors"
+                                >
+                                    <X size={20} />
+                                </button>
                             </div>
-                            <div>
-                                <label className="text-sm text-white/50 mb-1.5 block">Description</label>
-                                <textarea
-                                    value={newEvent.description}
-                                    onChange={(e) => setNewEvent({ ...newEvent, description: e.target.value })}
-                                    placeholder="Brief description of your event..."
-                                    rows={3}
-                                    className="input-field resize-none"
-                                />
-                            </div>
-                            <div>
-                                <label className="text-sm text-white/50 mb-1.5 block">Date</label>
-                                <input
-                                    type="date"
-                                    value={newEvent.date}
-                                    onChange={(e) => setNewEvent({ ...newEvent, date: e.target.value })}
-                                    className="input-field"
-                                />
-                            </div>
-                        </div>
 
-                        <div className="flex gap-3 mt-6">
-                            <button onClick={() => setShowModal(false)} className="btn-ghost flex-1">
-                                Cancel
-                            </button>
-                            <button
-                                onClick={handleCreate}
-                                disabled={creating || !newEvent.name.trim()}
-                                className="btn-primary flex-1 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
-                            >
-                                {creating ? <Loader2 size={16} className="animate-spin" /> : <Plus size={16} />}
-                                {creating ? "Creating..." : "Create"}
-                            </button>
+                            <div className="space-y-4">
+                                <div className="space-y-1.5">
+                                    <label className="text-[11px] font-black uppercase tracking-[0.2em] opacity-40 ml-1 text-white">Event Name *</label>
+                                    <input
+                                        type="text"
+                                        value={newEvent.name}
+                                        onChange={(e) => setNewEvent({ ...newEvent, name: e.target.value })}
+                                        placeholder="e.g. Wedding Ceremony 2026"
+                                        className="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-[16px] font-bold text-white outline-none focus:border-sky-500/50 focus:bg-white/[0.08] transition-all placeholder:opacity-20"
+                                    />
+                                </div>
+
+                                <div className="space-y-1.5 text-white">
+                                    <ThemedDatePicker 
+                                        label="Event Date *"
+                                        value={newEvent.date}
+                                        onChange={(val) => setNewEvent({ ...newEvent, date: val })}
+                                    />
+                                </div>
+
+                                <div className="space-y-1.5">
+                                    <label className="text-[11px] font-black uppercase tracking-[0.2em] opacity-40 ml-1 text-white">Description</label>
+                                    <textarea
+                                        value={newEvent.description}
+                                        onChange={(e) => setNewEvent({ ...newEvent, description: e.target.value })}
+                                        placeholder="What is this event about?"
+                                        rows={3}
+                                        className="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-[16px] font-medium text-white outline-none focus:border-sky-500/50 focus:bg-white/[0.08] transition-all placeholder:opacity-20 resize-none"
+                                    />
+                                </div>
+                            </div>
+
+                            <div className="flex items-center gap-3 mt-4">
+                                <button 
+                                    onClick={() => setShowModal(false)}
+                                    disabled={creating}
+                                    className="flex-1 py-4 rounded-2xl text-[14px] font-black uppercase tracking-widest border border-white/5 text-white/40 hover:bg-white/5 hover:text-white/60 transition-all"
+                                >
+                                    Cancel
+                                </button>
+                                <button 
+                                    onClick={handleCreate}
+                                    disabled={creating || !newEvent.name.trim()}
+                                    className="flex-[2] py-4 rounded-2xl text-[14px] font-black uppercase tracking-widest bg-sky-500 text-white shadow-lg shadow-sky-500/20 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:scale-100 transition-all flex items-center justify-center gap-2"
+                                >
+                                    {creating ? (
+                                        <>
+                                            <Loader2 size={18} className="animate-spin" />
+                                            Initializing...
+                                        </>
+                                    ) : (
+                                        <>
+                                            <Plus size={18} />
+                                            Create Event
+                                        </>
+                                    )}
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>

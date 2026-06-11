@@ -65,17 +65,13 @@ export default function AttendeeSort() {
   // Set initial step based on encoding status
   useEffect(() => {
     if (sessionStatus === "authenticated") {
-      if (isOrganizer) {
-        router.replace("/organizer/dashboard");
-        return;
-      }
       if (hasEncoding) {
         setStep("scan");
       } else {
         setStep("encode");
       }
     }
-  }, [sessionStatus, hasEncoding, isOrganizer]);
+  }, [sessionStatus, hasEncoding]);
 
   // Cleanup camera on unmount
   useEffect(() => {
@@ -595,7 +591,13 @@ export default function AttendeeSort() {
                 <div className="grid grid-cols-2 gap-3">
                   {matchedPhotos.map((photo, i) => (
                     <div key={i} className="relative group rounded-xl overflow-hidden aspect-square card-hover">
-                      <Image src={photo.url} alt={photo.filename} fill className="object-cover" />
+                      <Image 
+                        src={photo.url} 
+                        alt={photo.filename} 
+                        fill 
+                        unoptimized
+                        className="object-cover" 
+                      />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent opacity-0 group-hover:opacity-100 transition-opacity">
                         <div className="absolute bottom-0 left-0 right-0 p-3">
                           <p className="text-xs text-white truncate">{photo.filename}</p>

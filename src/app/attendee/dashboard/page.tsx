@@ -24,6 +24,7 @@ interface AttendedEvent {
     name: string;
     code: string;
     date: string | null;
+    description: string | null;
     status: string;
     photoCount: number;
     matchCount: number;
@@ -119,7 +120,7 @@ export default function AttendeeDashboard() {
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-8">
                 <div>
                     <h1 className="text-2xl font-bold">My Photos</h1>
-                    <p className="text-white/40 text-sm mt-1">
+                    <p className="text-white/50 text-sm mt-1">
                         Your events and matched photos
                     </p>
                 </div>
@@ -134,7 +135,7 @@ export default function AttendeeDashboard() {
                     )}
                     <Link
                         href="/attendee/sort"
-                        className="btn-primary flex items-center gap-2 text-sm"
+                        className="btn-primary flex items-center gap-2"
                     >
                         <Search size={16} /> Scan Event
                     </Link>
@@ -151,12 +152,13 @@ export default function AttendeeDashboard() {
                         </div>
                         <div>
                             <p className="text-sm font-medium">{session?.user?.name || "User"}</p>
-                            <p className="text-xs text-white/30">{session?.user?.email}</p>
+                            <p className="text-xs text-white/40">{session?.user?.email}</p>
                         </div>
                     </div>
                     <button
                         onClick={() => signOut({ callbackUrl: "/" })}
-                        className="btn-ghost text-xs flex items-center gap-1.5 text-white/30 hover:text-red-400"
+                        className="btn-ghost flex items-center gap-1.5 text-xs"
+                        style={{ color: "#f87171", borderColor: "rgba(239,68,68,0.25)", background: "rgba(239,68,68,0.06)" }}
                     >
                         <LogOut size={14} /> Sign Out
                     </button>
@@ -208,10 +210,10 @@ export default function AttendeeDashboard() {
 
             {/* Events Section */}
             <div className="flex items-center justify-between mb-4">
-                <h2 className="text-sm font-semibold text-white/60 uppercase tracking-wider">
+                <h2 className="text-sm font-semibold text-white/70 uppercase tracking-wider">
                     My Events
                 </h2>
-                <span className="text-xs text-white/30">{events.length} event{events.length !== 1 ? "s" : ""}</span>
+                <span className="text-xs text-white/40">{events.length} event{events.length !== 1 ? "s" : ""}</span>
             </div>
 
             {loading ? (
@@ -251,7 +253,12 @@ export default function AttendeeDashboard() {
                                         <p className="font-medium text-sm group-hover:text-white transition-colors truncate">
                                             {event.name}
                                         </p>
-                                        <div className="flex items-center gap-3 mt-1">
+                                        {event.description && (
+                                            <p className="text-[12px] text-white/40 group-hover:text-white/60 transition-colors line-clamp-1 mt-0.5">
+                                                {event.description}
+                                            </p>
+                                        )}
+                                        <div className="flex items-center gap-3 mt-1.5">
                                             <span className="text-xs font-mono bg-white/5 px-2 py-0.5 rounded text-white/50 group-hover:text-white/70 transition-colors">
                                                 {event.code}
                                             </span>
@@ -273,10 +280,20 @@ export default function AttendeeDashboard() {
                                 <button
                                     onClick={() => handleDeleteEvent(event.id)}
                                     disabled={deletingId === event.id}
-                                    className={`shrink-0 h-full px-4 py-4 border-l border-white/5 transition-all cursor-pointer ${confirmDeleteId === event.id
-                                        ? "bg-red-500/10 text-red-400"
-                                        : "text-white/15 hover:text-red-400 hover:bg-red-500/[0.06]"
-                                        }`}
+                                    className="shrink-0 h-full px-4 py-4 transition-all cursor-pointer"
+                                    style={{
+                                        borderLeft: "1px solid var(--glass-border)",
+                                        color: confirmDeleteId === event.id ? "#f87171" : "rgba(239,68,68,0.45)",
+                                        background: confirmDeleteId === event.id ? "rgba(239,68,68,0.08)" : "transparent",
+                                    }}
+                                    onMouseEnter={(e) => {
+                                        if (confirmDeleteId !== event.id)
+                                            (e.currentTarget as HTMLElement).style.color = "#f87171";
+                                    }}
+                                    onMouseLeave={(e) => {
+                                        if (confirmDeleteId !== event.id)
+                                            (e.currentTarget as HTMLElement).style.color = "rgba(239,68,68,0.45)";
+                                    }}
                                     title={confirmDeleteId === event.id ? "Click again to confirm" : "Remove event"}
                                 >
                                     {deletingId === event.id ? (

@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "minio.aymahajan.in" },
     ],
   },
-  allowedDevOrigins: ["localhost", "kinds-aluminium-rebecca-gmbh.trycloudflare.com"],
+  allowedDevOrigins: ["localhost"],
 };
 
 export default nextConfig;
